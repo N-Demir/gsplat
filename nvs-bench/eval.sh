@@ -18,7 +18,7 @@ output_folder=$2
 # 3) Move the renders into `$output_folder/test_renders`
 #   mv $output_folder/test/ours_30000/renders $output_folder/test_renders
 
-iterations=10
+iterations=30000
 
 CUDA_VISIBLE_DEVICES=0 python examples/simple_trainer.py mcmc --disable_viewer \
     --data_factor 1 \
