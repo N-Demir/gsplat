@@ -17,3 +17,11 @@ output_folder=$2
 #   python render.py --data $data_folder/test --output $output_folder --eval
 # 3) Move the renders into `$output_folder/test_renders`
 #   mv $output_folder/test/ours_30000/renders $output_folder/test_renders
+
+iterations=10
+
+CUDA_VISIBLE_DEVICES=0 python simple_trainer.py mcmc --eval_steps -1 --disable_viewer \
+    --strategy.cap-max 1000000 \
+    --data_dir $data_folder \
+    --result_dir $output_folder \
+    --max_steps $iterations
