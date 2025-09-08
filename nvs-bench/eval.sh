@@ -20,8 +20,13 @@ output_folder=$2
 
 iterations=10
 
-CUDA_VISIBLE_DEVICES=0 python simple_trainer.py mcmc --eval_steps -1 --disable_viewer \
+CUDA_VISIBLE_DEVICES=0 python examples/simple_trainer.py mcmc --disable_viewer \
+    --data_factor 1 \
     --strategy.cap-max 1000000 \
     --data_dir $data_folder \
     --result_dir $output_folder \
-    --max_steps $iterations
+    --eval_steps $iterations \
+    --max_steps $iterations \
+    --save_just_renders # A cli arg that we added so that just the predicted images are saved instead of GT+pred pairs
+
+mv $output_folder/renders $output_folder/test_renders
