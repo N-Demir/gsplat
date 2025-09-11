@@ -84,15 +84,14 @@ def full_eval():
         # DeepBlending
         "deepblending/playroom",
         "deepblending/drjohnson",
-        # TODO: Turn zipnerf back on when the data is fixed
-        # # ZipNerf
-        # "zipnerf/alameda",
-        # "zipnerf/berlin",
-        # "zipnerf/london",
-        # "zipnerf/nyc",
+        # ZipNerf
+        "zipnerf/alameda",
+        "zipnerf/berlin",
+        "zipnerf/london",
+        "zipnerf/nyc",
     ]
 
-    eval.for_each(BENCHMARK_DATA)
+    eval.for_each(BENCHMARK_DATA, ignore_exceptions=True)
 
 
 @app.local_entrypoint()
