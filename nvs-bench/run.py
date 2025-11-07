@@ -11,7 +11,7 @@ import modal
 from .image import image, method_name, modal_volumes, nvs_bench_volume
 
 app = modal.App(
-    "nvs-bench",
+    f"nvs-bench-{method_name}",
     image=(
         image  # If using Dockerfile, replace with `modal.Image.from_dockerfile("Dockerfile")`
         # Overwrite build repo (which is only pulled in once for install) with the current local working directory
@@ -48,7 +48,7 @@ def log_time(log_file: str):
     timeout=3600 * 8,
     gpu="L40S",
 )
-def eval(data: str):
+def run(data: str):
     data_folder = Path(f"/nvs-bench/data/{data}/")
     output_folder = Path(f"/nvs-bench/methods/{method_name}/{data}/")
 
@@ -61,7 +61,7 @@ def eval(data: str):
     output_folder.mkdir(parents=True, exist_ok=True)
 
     with log_max_gpu_memory(f"{output_folder}/max_gpu_memory.txt"), log_time(f"{output_folder}/time.txt"):
-        subprocess.run(f"bash nvs-bench/eval.sh {data_folder} {output_folder}", shell=True, check=True)
+        subprocess.run(f"bash nvs-bench/run.sh {data_folder} {output_folder}", shell=True, check=True)
 
     nvs_bench_volume.commit()
 
@@ -92,7 +92,7 @@ def full_eval():
         "zipnerf/nyc",
     ]
 
-    eval.for_each(BENCHMARK_DATA, ignore_exceptions=True)
+    run.for_each(BENCHMARK_DATA, ignore_exceptions=True)
 
 
 @app.local_entrypoint()
@@ -101,6 +101,6 @@ def main(data: str | None = None):
     if data is not None:
         # Assert there's only one / in the data
         assert data.count("/") == 1, "data must be in the format <dataset>/<scene>"
-        eval.remote(data)
+        run.remote(data)
     else:
         full_eval()
