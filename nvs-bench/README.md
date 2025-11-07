@@ -16,9 +16,9 @@ I would first test with 10 training iterations to make sure the method integrati
 
 # Running
 To run:
-`modal run -m nvs-bench.runner --data mipnerf360/kitchen`
+`modal run -m nvs-bench.run --data mipnerf360/kitchen`
 
 and then to run on the full benchmark:
-`modal run -m nvs-bench.runner`
+`modal run -m nvs-bench.run`
 
 # Evaluate
