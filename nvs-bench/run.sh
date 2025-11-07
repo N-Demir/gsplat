@@ -20,7 +20,7 @@ output_folder=$2
 
 iterations=30000
 
-CUDA_VISIBLE_DEVICES=0 python examples/simple_trainer.py mcmc --disable_viewer \
+CUDA_VISIBLE_DEVICES=0 python examples/simple_trainer.py mcmc-bilagrid --disable_viewer \
     --data_factor 1 \
     --strategy.cap-max 1000000 \
     --data_dir $data_folder \
